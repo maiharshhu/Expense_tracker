@@ -1,0 +1,24 @@
+{
+    "name": "expense-tracker",
+    "version": "1.0.0",
+    "description": "Firebase Expense Tracker",
+    "scripts": {
+        "build": "node script/generate-config.js"
+    },
+    "dependencies": {
+        "dotenv": "^16.6.1"
+    },
+    "main": "firebaseConfig.js",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/maiharshhu/Expense_tracker.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "bugs": {
+        "url": "https://github.com/maiharshhu/Expense_tracker/issues"
+    },
+    "homepage": "https://github.com/maiharshhu/Expense_tracker#readme"
+}

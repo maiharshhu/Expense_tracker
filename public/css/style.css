@@ -1,0 +1,568 @@
+/* Fonts From Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Abel&family=Playfair+Display:wght@700&display=swap");
+
+/* ============================================
+   GLOBAL RULES
+   ============================================ */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   BODY & BACKGROUND
+   ============================================ */
+body.auth-body {
+  background: linear-gradient(
+    135deg,
+    #667eea 0%,
+    #764ba2 25%,
+    #f093fb 50%,
+    #4facfe 75%,
+    #00f2fe 100%
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+
+  font-family: "Abel", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.98;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ============================================
+   OVERLAY & FORM CONTAINER
+   ============================================ */
+.overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+form.auth-form {
+  width: 100%;
+  max-width: 450px;
+  min-height: 500px;
+  height: auto;
+  border-radius: 15px;
+  margin: 20px;
+  box-shadow:
+    0 15px 65px rgba(0, 0, 0, 0.2),
+    0 0 40px rgba(240, 147, 251, 0.3);
+  padding: 40px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.9) 100%
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Form Container Flex */
+form.auth-form .con {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  margin: 0 auto;
+}
+
+/* ============================================
+   HEADER STYLES
+   ============================================ */
+header.head-form {
+  margin: 0 auto 30px auto;
+  text-align: center;
+}
+
+header.head-form h2 {
+  font-size: 2.5em;
+  font-family: "Playfair Display", serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+header.head-form p {
+  letter-spacing: 0.05em;
+  color: #666;
+  font-size: 0.95em;
+  margin-top: 5px;
+}
+
+/* ============================================
+   INPUT FIELDS
+   ============================================ */
+.field-set {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-item {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  padding: 14.5px 0px 15px 15px;
+  border-radius: 10px 0px 0px 10px;
+  min-width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2em;
+  height: 50px;
+}
+
+/* Input Fields */
+input[class="form-input"] {
+  width: 100%;
+  height: 50px;
+  padding: 15px;
+
+  font-size: 0.95em;
+  font-family: "Abel", sans-serif;
+  color: #5e6472;
+
+  outline: none;
+  border: none;
+  border-radius: 0px 10px 10px 0px;
+
+  transition: all 0.3s ease;
+  background: #f5f5f5;
+}
+
+input[class="form-input"]::placeholder {
+  color: #9e9e9e;
+}
+
+/* Input Focus State */
+input[class="form-input"]:focus {
+  background: #fff;
+  transform: translateX(-3px);
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+}
+
+/* ============================================
+   PASSWORD TOGGLE
+   ============================================ */
+.toggle-password {
+  position: absolute;
+  right: 15px;
+  cursor: pointer;
+  color: #764ba2;
+  font-size: 1.1em;
+  transition: all 0.2s ease;
+  z-index: 5;
+}
+
+.toggle-password:hover {
+  color: #667eea;
+  transform: scale(1.15);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+button {
+  display: inline-block;
+  color: #fff;
+
+  width: 100%;
+  height: 50px;
+
+  padding: 0 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+
+  outline: none;
+  border: none;
+
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.3s ease;
+
+  letter-spacing: 0.05em;
+  font-family: "Abel", sans-serif;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+/* Log In / Sign Up Button */
+button.log-in,
+button.sign-up-btn {
+  margin: 20px auto 10px auto;
+  width: 100%;
+}
+
+/* Submit Buttons */
+.submits {
+  width: 48%;
+  display: inline-block;
+  float: left;
+  margin-left: 2%;
+  height: 45px;
+  font-size: 0.9em;
+}
+
+.submits:first-of-type {
+  margin-left: 0;
+}
+
+/* Forgot Password Button */
+.frgt-pass {
+  background: transparent;
+  color: #764ba2;
+  border: 2px solid #764ba2;
+  transition: all 0.3s ease;
+}
+
+.frgt-pass:hover {
+  background: #764ba2;
+  color: #fff;
+}
+
+/* Sign Up Button (in login page) */
+button.sign-up {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* Button Hover Effects */
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+button:hover i {
+  margin-left: 8px;
+  transition: margin 0.3s ease;
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   OTHER SECTION
+   ============================================ */
+.other {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+/* Login Link Style */
+.login-link {
+  width: 100%;
+  text-align: center;
+  color: #666;
+  font-size: 0.95em;
+  margin: 20px 0;
+}
+
+.link-btn {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.link-btn:hover {
+  color: #764ba2;
+  border-bottom-color: #764ba2;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 600px) {
+  form.auth-form {
+    max-width: 100%;
+    min-height: auto;
+    padding: 30px 20px;
+    margin: 10px;
+  }
+
+  header.head-form h2 {
+    font-size: 2em;
+  }
+
+  input[class="form-input"] {
+    height: 45px;
+    font-size: 0.9em;
+  }
+
+  button {
+    height: 45px;
+    font-size: 0.9em;
+  }
+
+  .input-item {
+    min-width: 45px;
+    padding: 12px 0px 12px 12px;
+    height: 45px;
+  }
+
+  .submits {
+    width: 100%;
+    margin: 10px 0 !important;
+  }
+
+  .other {
+    flex-direction: column;
+  }
+
+  .login-link {
+    margin: 15px 0;
+  }
+}
+
+@media (max-width: 400px) {
+  form.auth-form {
+    padding: 20px 15px;
+  }
+
+  header.head-form h2 {
+    font-size: 1.6em;
+  }
+
+  header.head-form p {
+    font-size: 0.85em;
+  }
+
+  input[class="form-input"] {
+    height: 40px;
+    font-size: 0.85em;
+    padding: 10px;
+  }
+
+  button {
+    height: 40px;
+    font-size: 0.85em;
+  }
+
+  .input-item {
+    min-width: 40px;
+    padding: 10px 0px 10px 10px;
+    height: 40px;
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+form.auth-form {
+  animation: slideIn 0.5s ease-out;
+}
+
+/* ============================================
+   WELCOME PAGE STYLES
+   ============================================ */
+.welcome-container {
+  text-align: center;
+  color: white;
+  z-index: 10;
+}
+
+.welcome-content {
+  background: rgba(255, 255, 255, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  padding: 60px 40px;
+  max-width: 600px;
+  box-shadow: 0 15px 65px rgba(0, 0, 0, 0.2);
+  animation: slideIn 0.5s ease-out;
+}
+
+.welcome-content h1 {
+  font-size: 3em;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 15px;
+  font-family: "Playfair Display", serif;
+}
+
+.welcome-content p {
+  font-size: 1.1em;
+  color: #666;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.welcome-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.welcome-buttons a {
+  padding: 15px 40px;
+  font-size: 1.05em;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+  font-family: "Abel", sans-serif;
+}
+
+.btn-login {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: 2px solid transparent;
+}
+
+.btn-login:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-signup {
+  background: transparent;
+  color: #764ba2;
+  border: 2px solid #764ba2;
+}
+
+.btn-signup:hover {
+  background: #764ba2;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.features {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.feature {
+  text-align: center;
+  color: #666;
+  flex: 1;
+  min-width: 150px;
+}
+
+.feature i {
+  font-size: 2.5em;
+  color: #667eea;
+  margin-bottom: 10px;
+}
+
+.feature h3 {
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.feature p {
+  font-size: 0.9em;
+  color: #999;
+}
+
+/* Responsive Welcome Page */
+@media (max-width: 768px) {
+  .welcome-content {
+    padding: 40px 30px;
+    max-width: 90%;
+  }
+
+  .welcome-content h1 {
+    font-size: 2.2em;
+  }
+
+  .welcome-content p {
+    font-size: 1em;
+  }
+
+  .welcome-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .welcome-buttons a {
+    width: 100%;
+    padding: 12px 30px;
+  }
+
+  .features {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-content {
+    padding: 30px 20px;
+  }
+
+  .welcome-content h1 {
+    font-size: 1.8em;
+  }
+
+  .welcome-content p {
+    font-size: 0.95em;
+    margin-bottom: 20px;
+  }
+
+  .welcome-buttons a {
+    padding: 12px 25px;
+    font-size: 0.95em;
+  }
+
+  .feature {
+    min-width: 100%;
+  }
+
+  .feature i {
+    font-size: 2em;
+  }
+}

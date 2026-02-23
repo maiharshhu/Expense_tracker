@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Expense Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body.dashboard-body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            font-family: 'Abel', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header.dashboard-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 65px rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header.dashboard-header h1 {
+            color: #333;
+            font-size: 2em;
+            margin: 0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-name {
+            color: #666;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Abel', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 15px 65px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Abel', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Abel', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .expense-item:hover {
+            background: #f0f0f0;
+            transform: translateX(5px);
+        }
+
+        .expense-details {
+            flex: 1;
+        }
+
+        .expense-description {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .expense-date {
+            font-size: 0.9em;
+            color: #999;
+        }
+
+        .expense-amount {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #f5576c;
+            margin-right: 15px;
+        }
+
+        .delete-btn {
+            background: #f5576c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            background: #d63038;
+            transform: scale(1.05);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .total-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .total-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .total-amount {
+            font-size: 2.5em;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            header.dashboard-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .user-info {
+                width: 100%;
+                justify-content: center;
+                flex-direction: column;
+            }
+
+            .logout-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1><i class="fas fa-wallet"></i> Expense Tracker</h1>
+            <div class="user-info">
+                <span class="user-name" id="userName">Welcome!</span>
+                <button class="logout-btn" id="logoutBtn">Logout</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="card">
+                <h2>Add Expense</h2>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" placeholder="e.g., Groceries, Gas..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount ($)</label>
+                        <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+                            <option value="food">Food</option>
+                            <option value="transport">Transport</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="health">Health</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="add-btn">Add Expense</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Recent Expenses</h2>
+                <div id="expenseList" class="expense-list">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox" style="font-size: 3em; color: #ddd; margin-bottom: 15px;"></i>
+                        <p>No expenses yet. Add one to get started!</p>
+                    </div>
+                </div>
+                <div class="total-section">
+                    <div class="total-label">Total Expenses</div>
+                    <div class="total-amount">$<span id="totalAmount">0.00</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script type="module">
+        import { signOutUser, onAuthStateChanged } from './js/firebase-auth.js';
+
+        let currentUser = null;
+
+        // Check if user is logged in using onAuthStateChanged
+        // This waits for Firebase to finish initializing auth state
+        onAuthStateChanged((user) => {
+            if (!user) {
+                // Redirect to login if not authenticated
+                window.location.href = 'login.html';
+                return;
+            }
+
+            currentUser = user;
+
+            // Display user name
+            document.getElementById('userName').textContent = `Welcome, ${currentUser.displayName || currentUser.email}!`;
+
+            // Load expenses from localStorage (temporary solution)
+            loadExpenses();
+        });
+
+        // Logout button
+        document.getElementById('logoutBtn').addEventListener('click', async function () {
+            const result = await signOutUser();
+            if (result.success) {
+                showNotification('Logged out successfully!', 'success');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 1000);
+            }
+        });
+
+        // Add expense form
+        document.getElementById('expenseForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const description = document.getElementById('description').value.trim();
+            const amount = parseFloat(document.getElementById('amount').value);
+            const category = document.getElementById('category').value;
+
+            if (!description || !amount || !category) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+
+            const expense = {
+                id: Date.now(),
+                description,
+                amount,
+                category,
+                date: new Date().toLocaleDateString(),
+                userId: currentUser.uid
+            };
+
+            // Save to localStorage
+            let expenses = JSON.parse(localStorage.getItem(`expenses_${currentUser.uid}`) || '[]');
+            expenses.push(expense);
+            localStorage.setItem(`expenses_${currentUser.uid}`, JSON.stringify(expenses));
+
+            // Clear form
+            this.reset();
+            loadExpenses();
+            showNotification('Expense added successfully!', 'success');
+        });
+
+        function loadExpenses() {
+            const expenses = JSON.parse(localStorage.getItem(`expenses_${currentUser.uid}`) || '[]');
+            const expenseList = document.getElementById('expenseList');
+            const totalAmount = document.getElementById('totalAmount');
+
+            if (expenses.length === 0) {
+                expenseList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-inbox" style="font-size: 3em; color: #ddd; margin-bottom: 15px;"></i>
+                        <p>No expenses yet. Add one to get started!</p>
+                    </div>
+                `;
+                totalAmount.textContent = '0.00';
+                return;
+            }
+
+            let total = 0;
+            expenseList.innerHTML = '';
+
+            expenses.forEach(expense => {
+                total += expense.amount;
+                const expenseElement = document.createElement('div');
+                expenseElement.className = 'expense-item';
+                expenseElement.innerHTML = `
+                    <div class="expense-details">
+                        <div class="expense-description">${expense.description}</div>
+                        <div class="expense-date">${expense.date} • ${expense.category}</div>
+                    </div>
+                    <div class="expense-amount">$${expense.amount.toFixed(2)}</div>
+                    <button class="delete-btn" onclick="deleteExpense(${expense.id})">Delete</button>
+                `;
+                expenseList.appendChild(expenseElement);
+            });
+
+            totalAmount.textContent = total.toFixed(2);
+        }
+
+        window.deleteExpense = function (id) {
+            let expenses = JSON.parse(localStorage.getItem(`expenses_${currentUser.uid}`) || '[]');
+            expenses = expenses.filter(e => e.id !== id);
+            localStorage.setItem(`expenses_${currentUser.uid}`, JSON.stringify(expenses));
+            loadExpenses();
+            showNotification('Expense deleted successfully!', 'success');
+        };
+    </script>
+</body>
+
+</html>

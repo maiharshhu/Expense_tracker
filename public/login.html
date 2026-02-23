@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Expense Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-body">
+    <div class="overlay">
+        <form class="auth-form" id="loginForm">
+            <div class="con">
+                <!-- Header Content -->
+                <header class="head-form">
+                    <h2>Log In</h2>
+                    <p>Login here using your username and password</p>
+                </header>
+
+                <br>
+
+                <div class="field-set">
+                    <!-- Username Field -->
+                    <div class="input-group">
+                        <span class="input-item">
+                            <i class="fas fa-user-circle"></i>
+                        </span>
+                        <input class="form-input" id="txt-input" type="text" placeholder="Username or Email" required>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="input-group">
+                        <span class="input-item">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        <input class="form-input" type="password" placeholder="Password" id="pwd" name="password"
+                            required>
+                        <span class="toggle-password">
+                            <i class="fas fa-eye" id="eye" aria-hidden="true"></i>
+                        </span>
+                    </div>
+
+                    <!-- Login Button -->
+                    <button type="submit" class="log-in">Log In</button>
+                </div>
+
+                <!-- Other Options -->
+                <div class="other">
+                    <button type="button" class="btn submits frgt-pass">Forgot Password</button>
+                    <button type="button" class="btn submits sign-up">Sign Up <i class="fas fa-user-plus"></i></button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script type="module">
+        import { signInUser, validateEmail, onAuthStateChanged } from './js/firebase-auth.js';
+
+        // Check if user is already logged in, redirect to dashboard
+        onAuthStateChanged((user) => {
+            if (user) {
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        // Login form submission
+        document.getElementById('loginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('txt-input').value.trim();
+            const password = document.getElementById('pwd').value;
+            const submitButton = document.querySelector('.log-in');
+
+            // Validate inputs
+            if (!email || !password) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+
+            if (!validateEmail(email)) {
+                showNotification('Please enter a valid email address', 'error');
+                return;
+            }
+
+            // Disable button during login
+            setButtonState(submitButton, true);
+            submitButton.textContent = 'Logging in...';
+
+            try {
+                // Attempt Firebase sign in
+                const result = await signInUser(email, password);
+
+                if (result.success) {
+                    showNotification(result.message, 'success');
+                    // Redirect to dashboard after 1.5 seconds
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    showNotification(result.message, 'error');
+                    setButtonState(submitButton, false, 'Log In');
+                }
+            } catch (error) {
+                showNotification('An unexpected error occurred. Please try again.', 'error');
+                setButtonState(submitButton, false, 'Log In');
+                console.error('Login error:', error);
+            }
+        });
+
+        // Sign up button
+        document.querySelector('.sign-up').addEventListener('click', function () {
+            window.location.href = 'signup.html';
+        });
+
+        // Forgot password button
+        document.querySelector('.frgt-pass').addEventListener('click', function () {
+            showNotification('Password reset functionality - coming soon', 'warning');
+        });
+    </script>
+</body>
+
+</html>

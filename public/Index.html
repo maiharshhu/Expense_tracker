@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Manage Your Finances</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-body">
+    <div class="overlay">
+        <div class="welcome-container">
+            <div class="welcome-content">
+                <h1>Expense Tracker</h1>
+                <p>Take control of your finances with our simple and efficient expense tracking application.</p>
+
+                <div class="welcome-buttons">
+                    <a href="login.html" class="btn-login">Log In</a>
+                    <a href="signup.html" class="btn-signup">Sign Up</a>
+                </div>
+
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>Analytics</h3>
+                        <p>Track spending patterns</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-lock"></i>
+                        <h3>Secure</h3>
+                        <p>Your data is safe</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Mobile Ready</h3>
+                        <p>Access anywhere</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script type="module">
+        import { onAuthStateChanged } from './js/firebase-auth.js';
+
+        // Check if user is already logged in, redirect to dashboard
+        onAuthStateChanged((user) => {
+            if (user) {
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+</body>
+
+</html>
